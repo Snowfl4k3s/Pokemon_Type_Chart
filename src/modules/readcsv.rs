@@ -5,6 +5,7 @@ pub fn read_csv(filename:String) -> Result<(), csv::Error> {
     let reader = csv::Reader::from_path(Path::new(&filename));
     for result in reader?.records() {
         let record = result?;
+        println!("Record: {:?}", record.len());
         for field in &record {
             print!("{}, ", field);
         }
@@ -13,13 +14,17 @@ pub fn read_csv(filename:String) -> Result<(), csv::Error> {
     Ok(())
 }
 
-pub fn read_pokemon_types(filename: String) -> Result<>, csv::Error> {
-    let mut types = Vec::new();
-    let reader = csv::Reader::from_path(Path::new(&filename))?;
-    for result in reader.records() {
+pub fn read_csv_to_vector(filename:String) -> Result<Vec<f32>,csv::Error> {
+    let reader = csv::Reader::from_path(Path::new(&filename));
+    let mut chart = Vec::new();
+    for result in reader?.records() {
         let record = result?;
-        let type_row: Vec<String> = record.iter().map(|s| s.to_string()).collect();
-        types.push(type_row);
+        println!("Record: {:?}", record.len());
+        for field in &record {
+            //print!("{}, ", field);
+            chart.push(field.parse::<f32>().unwrap());
+        }
+        //println!();
     }
-    Ok(types)
+    Ok(chart)
 }
